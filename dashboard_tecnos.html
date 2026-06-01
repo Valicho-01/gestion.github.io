@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard Ejecutivo TECNOSOFT S.A.C.</title>
+  <style>
+    :root{
+      --bg:#f5f7fb;
+      --panel:#ffffff;
+      --ink:#0f172a;
+      --muted:#64748b;
+      --line:#e2e8f0;
+      --dark:#0f172a;
+      --blue:#2563eb;
+      --blue2:#60a5fa;
+      --green:#059669;
+      --green2:#34d399;
+      --amber:#d97706;
+      --red:#dc2626;
+      --shadow:0 14px 35px rgba(15,23,42,.08);
+      --radius:22px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family:Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+      background:linear-gradient(180deg,#f8fafc 0%, var(--bg) 55%, #eef2ff 100%);
+      color:var(--ink);
+    }
+    .topbar{
+      position:sticky;
+      top:0;
+      z-index:50;
+      background:rgba(15,23,42,.96);
+      color:white;
+      border-bottom:1px solid rgba(255,255,255,.08);
+      backdrop-filter:blur(16px);
+    }
+    .topbar-inner{
+      max-width:1380px;
+      margin:auto;
+      padding:16px 22px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:18px;
+      flex-wrap:wrap;
+    }
+    .brand{display:flex;align-items:center;gap:12px}
+    .brand-mark{
+      width:42px;height:42px;border-radius:16px;
+      display:grid;place-items:center;
+      background:linear-gradient(135deg,var(--blue),#7c3aed);
+      box-shadow:0 10px 22px rgba(37,99,235,.35);
+      font-weight:900;
+    }
+    .brand h1{margin:0;font-size:18px;letter-spacing:-.02em}
+    .brand p{margin:2px 0 0;color:#94a3b8;font-size:12px}
+    .nav{display:flex;gap:8px;flex-wrap:wrap}
+    .nav button,.print-btn{
+      border:1px solid rgba(255,255,255,.12);
+      color:#cbd5e1;
+      background:#1e293b;
+      border-radius:999px;
+      padding:9px 12px;
+      font-size:12px;
+      font-weight:800;
+      cursor:pointer;
+      transition:.18s ease;
+    }
+    .nav button:hover,.print-btn:hover{background:#334155;color:white;transform:translateY(-1px)}
+    .nav button.active{background:var(--blue);color:white;border-color:var(--blue)}
+    .wrap{max-width:1380px;margin:auto;padding:18px 22px 50px;}
+    .hero{
+      border-radius:30px;
+      padding:28px;
+      background:
+        radial-gradient(circle at top right, rgba(37,99,235,.16), transparent 34%),
+        radial-gradient(circle at bottom left, rgba(5,150,105,.14), transparent 38%),
+        var(--panel);
+      box-shadow:var(--shadow);
+      border:1px solid var(--line);
+      display:grid;
+      grid-template-columns:1.4fr .8fr;
+      gap:24px;
+      align-items:center;
+    }
+    .hero h2{font-size:36px;line-height:1.06;margin:0 0 12px;letter-spacing:-.04em}
+    .hero p{margin:0;color:var(--muted);line-height:1.65;font-size:15px}
+    .hero-card{
+      background:#0f172a;
+      color:white;
+      border-radius:24px;
+      padding:22px;
+      min-height:190px;
+      display:flex;
+      flex-direction:column;
+      justify-content:space-between;
+      box-shadow:0 18px 38px rgba(15,23,42,.18);
+    }
+    .hero-card small{color:#94a3b8;text-transform:uppercase;font-weight:900;letter-spacing:.12em}
+    .hero-card .big{font-size:34px;font-weight:950;margin-top:10px}
+    .hero-card p{color:#cbd5e1;font-size:13px}
+    .notice{
+      margin-top:12px;
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      background:#eff6ff;
+      color:#1d4ed8;
+      border:1px solid #bfdbfe;
+      border-radius:999px;
+      padding:9px 12px;
+      font-weight:900;
+      font-size:12px;
+    }
+    .panel{
+      margin-top:18px;
+      background:var(--panel);
+      border:1px solid var(--line);
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+      padding:20px;
+    }
+    .panel-head{
+      display:flex;
+      align-items:flex-start;
+      justify-content:space-between;
+      gap:14px;
+      margin-bottom:16px;
+      flex-wrap:wrap;
+    }
+    .eyebrow{font-size:12px;font-weight:950;color:var(--blue);letter-spacing:.11em;text-transform:uppercase;margin:0 0 5px}
+    .panel h3{margin:0;font-size:22px;letter-spacing:-.02em}
+    .panel .desc{margin:5px 0 0;color:var(--muted);font-size:14px;line-height:1.55}
+    .filter-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+    .filter-box{border:1px solid var(--line);border-radius:18px;padding:14px;background:#f8fafc}
+    .filter-box label{display:block;font-size:11px;font-weight:950;letter-spacing:.11em;text-transform:uppercase;color:var(--muted);margin-bottom:9px}
+    .chips{display:flex;flex-wrap:wrap;gap:7px}
+    .chip{
+      border:1px solid #dbe3ef;
+      background:white;
+      color:#334155;
+      border-radius:999px;
+      padding:8px 10px;
+      font-size:12px;
+      font-weight:850;
+      cursor:pointer;
+      transition:.16s ease;
+    }
+    .chip:hover{transform:translateY(-1px);box-shadow:0 8px 16px rgba(15,23,42,.08)}
+    .chip.active{background:var(--blue);border-color:var(--blue);color:white}
+    .chip.all.active{background:#0f172a;border-color:#0f172a}
+    .actions{display:flex;gap:8px;flex-wrap:wrap}
+    .btn{
+      border:0;
+      border-radius:14px;
+      padding:11px 14px;
+      background:#0f172a;
+      color:white;
+      font-weight:950;
+      cursor:pointer;
+      transition:.18s ease;
+      display:inline-flex;
+      align-items:center;
+      gap:7px;
+    }
+    .btn:hover{transform:translateY(-1px);box-shadow:0 12px 22px rgba(15,23,42,.16)}
+    .btn.secondary{background:#eef2ff;color:#1d4ed8;border:1px solid #c7d2fe}
+    .btn.green{background:#ecfdf5;color:#047857;border:1px solid #a7f3d0}
+    .status-line{margin-top:14px;background:#f8fafc;border:1px dashed #cbd5e1;border-radius:16px;padding:12px;color:#475569;font-size:13px}
+    .kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:18px}
+    .kpi{background:white;border:1px solid var(--line);border-radius:22px;padding:18px;box-shadow:0 8px 20px rgba(15,23,42,.05)}
+    .kpi .label{font-size:11px;color:#64748b;text-transform:uppercase;letter-spacing:.1em;font-weight:950}
+    .kpi .value{margin-top:8px;font-size:25px;font-weight:950;letter-spacing:-.03em}
+    .kpi .note{margin-top:5px;font-size:12px;color:#64748b}
+    .section{display:none;animation:fade .25s ease both}
+    .section.active{display:block}
+    @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+    .two-col{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+    .three-col{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .four-col{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+    .chart-card{background:white;border:1px solid var(--line);border-radius:22px;padding:18px;box-shadow:0 8px 20px rgba(15,23,42,.05);min-height:390px}
+    .chart-card h4{margin:0 0 4px;font-size:16px}
+    .chart-card p{margin:0 0 14px;color:#64748b;font-size:13px;line-height:1.5}
+    .chart-area{height:285px;position:relative}
+    svg{display:block;width:100%;height:100%}
+    .table-wrap{overflow:auto;border:1px solid var(--line);border-radius:18px;background:white}
+    table{width:100%;border-collapse:collapse;min-width:900px;font-size:13px}
+    thead th{position:sticky;top:0;background:#0f172a;color:white;text-transform:uppercase;letter-spacing:.08em;font-size:11px;padding:12px;text-align:left;white-space:nowrap}
+    td{padding:12px;border-bottom:1px solid #eef2f7;color:#334155;white-space:nowrap}
+    tbody tr:hover{background:#f8fafc}
+    td.right,th.right{text-align:right}
+    .tag{display:inline-flex;align-items:center;border-radius:999px;padding:4px 8px;font-size:11px;font-weight:900;background:#eef2ff;color:#1d4ed8}
+    .tag.green{background:#ecfdf5;color:#047857}.tag.dark{background:#f1f5f9;color:#334155}.tag.amber{background:#fffbeb;color:#b45309}
+    .formula-box{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:16px}
+    .formula{border:1px solid var(--line);background:#f8fafc;border-radius:18px;padding:16px}
+    .formula b{display:block;margin-bottom:6px}.formula code{display:inline-block;background:#0f172a;color:#e2e8f0;border-radius:10px;padding:7px 9px;font-size:12px}
+    .insight{border-radius:22px;padding:18px;border:1px solid var(--line);background:#fff;box-shadow:0 8px 18px rgba(15,23,42,.05)}
+    .insight h4{margin:0 0 8px;font-size:16px}.insight p{margin:0;color:#64748b;font-size:14px;line-height:1.6}
+    .insight.blue{background:#eff6ff;border-color:#bfdbfe}.insight.green{background:#ecfdf5;border-color:#a7f3d0}.insight.amber{background:#fffbeb;border-color:#fde68a}
+    .flow{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-top:12px}
+    .flow-step{background:#0f172a;color:white;border-radius:18px;padding:16px;text-align:center;min-height:112px;display:flex;flex-direction:column;justify-content:center;gap:8px;position:relative}
+    .flow-step:not(:last-child)::after{content:"→";position:absolute;right:-17px;top:50%;transform:translateY(-50%);color:#0f172a;font-size:22px;font-weight:950;z-index:2}
+    .flow-step span{font-size:12px;color:#93c5fd;font-weight:950}.flow-step b{font-size:14px}
+    .search-row{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px;flex-wrap:wrap}
+    .search-row input{border:1px solid var(--line);border-radius:14px;padding:11px 12px;min-width:280px;font-weight:700;color:#334155;outline:none}
+    .search-row input:focus{border-color:var(--blue);box-shadow:0 0 0 4px rgba(37,99,235,.1)}
+    .empty{border:1px dashed #cbd5e1;border-radius:18px;padding:24px;text-align:center;color:#64748b;background:#f8fafc}
+    .bar-list{display:grid;gap:12px;margin-top:10px}
+    .bar-row{display:grid;grid-template-columns:95px 1fr 90px;gap:10px;align-items:center;font-size:13px;color:#334155}
+    .bar-track{height:18px;background:#e2e8f0;border-radius:999px;overflow:hidden}.bar-fill{height:100%;background:linear-gradient(90deg,var(--blue),var(--blue2));border-radius:999px;width:0;transition:.35s ease}.bar-fill.green{background:linear-gradient(90deg,var(--green),var(--green2))}
+    .donut-box{display:flex;align-items:center;justify-content:center;gap:22px;height:245px;flex-wrap:wrap}.legend{display:grid;gap:10px;font-size:13px}.legend-item{display:flex;align-items:center;gap:8px}.swatch{width:12px;height:12px;border-radius:4px;background:#2563eb}.swatch.green{background:#059669}.swatch.amber{background:#d97706}
+
+    .excel-grid{display:grid;grid-template-columns:1.4fr 1.4fr .8fr;gap:16px;align-items:start}
+    .excel-wide{grid-column:1 / span 2}
+    .excel-card{background:#fbfbfd;border:1px solid #dbe3ef;border-radius:18px;padding:16px;box-shadow:0 8px 20px rgba(15,23,42,.04);min-height:285px}
+    .excel-card.short{min-height:205px}
+    .excel-card h5{margin:0 0 12px;text-align:center;font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:#475569}
+    .slicer-stack{display:grid;gap:10px}
+    .slicer-mini{background:white;border:1px solid #dbe3ef;border-radius:14px;padding:12px}
+    .slicer-mini b{display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#64748b;margin-bottom:8px}
+    .slicer-mini .items{display:flex;flex-wrap:wrap;gap:6px}
+    .pill{display:inline-flex;align-items:center;border-radius:999px;padding:6px 9px;font-size:11px;font-weight:800;background:#eff6ff;color:#1d4ed8;border:1px solid #bfdbfe}
+    .kpi-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+    .mini-kpi{border-radius:14px;padding:14px;background:#fef3c7;border:1px solid #fcd34d}
+    .mini-kpi:nth-child(2){background:#dcfce7;border-color:#86efac}
+    .mini-kpi:nth-child(3){background:#dbeafe;border-color:#93c5fd}
+    .mini-kpi:nth-child(4){background:#f3e8ff;border-color:#d8b4fe}
+    .mini-kpi .t{font-size:11px;font-weight:950;letter-spacing:.08em;text-transform:uppercase;color:#7c2d12}
+    .mini-kpi:nth-child(2) .t{color:#166534}.mini-kpi:nth-child(3) .t{color:#1d4ed8}.mini-kpi:nth-child(4) .t{color:#6b21a8}
+    .mini-kpi .v{margin-top:6px;font-size:22px;font-weight:950;color:#0f172a}
+
+    .ai-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+    .ai-console{border:1px solid var(--line);border-radius:22px;background:#0f172a;color:white;padding:18px;box-shadow:0 14px 30px rgba(15,23,42,.14)}
+    .ai-console h4{margin:0 0 8px;font-size:17px}
+    .ai-console p{margin:0 0 14px;color:#cbd5e1;font-size:13px;line-height:1.55}
+    .ai-console textarea,.ai-console input{width:100%;border:1px solid rgba(255,255,255,.14);border-radius:14px;background:#111c31;color:#e2e8f0;padding:12px;outline:none;font-family:inherit;font-size:13px}
+    .ai-console textarea{min-height:185px;resize:vertical;line-height:1.55}
+    .ai-console input{margin-bottom:10px}
+    .ai-console .hint{font-size:12px;color:#93c5fd;margin-top:10px;line-height:1.5}
+    .ai-result{border:1px solid var(--line);border-radius:22px;background:white;padding:18px;box-shadow:0 8px 20px rgba(15,23,42,.05)}
+    .ai-result h4{margin:0 0 8px;font-size:17px}
+    .ai-output{display:grid;gap:12px;margin-top:12px}
+    .ai-block{border-radius:18px;border:1px solid #dbe3ef;background:#f8fafc;padding:14px}
+    .ai-block b{display:block;margin-bottom:6px;color:#0f172a}
+    .ai-block p{margin:0;color:#475569;font-size:14px;line-height:1.65}
+    .code-note{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;background:#020617;color:#dbeafe;border-radius:16px;padding:14px;font-size:12px;line-height:1.6;overflow:auto}
+    .footer{padding:25px 0;color:#94a3b8;text-align:center;font-size:12px}.watermark-footer{font-size:13px;font-weight:900;letter-spacing:.18em;text-transform:uppercase;opacity:.55}
+    @media(max-width:1050px){.hero,.two-col,.ai-grid{grid-template-columns:1fr}.filter-grid{grid-template-columns:repeat(2,1fr)}.kpis{grid-template-columns:repeat(2,1fr)}.three-col,.four-col{grid-template-columns:1fr 1fr}.flow{grid-template-columns:1fr 1fr}.excel-grid{grid-template-columns:1fr 1fr}.excel-wide{grid-column:auto}.kpi-strip{grid-template-columns:1fr 1fr}.flow-step::after{display:none}}
+    @media(max-width:700px){.filter-grid,.kpis,.three-col,.four-col,.formula-box,.flow,.excel-grid,.kpi-strip{grid-template-columns:1fr}.hero h2{font-size:28px}.wrap{padding:16px 14px}.topbar-inner{padding:14px}.chart-card{min-height:360px}.search-row input{min-width:100%;width:100%}}
+    @media print{.topbar,.panel.filters,.actions,.search-row input,.print-btn{display:none!important}body{background:white}.wrap{max-width:none}.panel,.hero,.kpi,.chart-card,.insight{box-shadow:none;break-inside:avoid}.section{display:block!important}.hero{grid-template-columns:1fr}.panel{page-break-inside:avoid}}
+  </style>
+</head>
+<body>
+  <div class="watermark-bg">TECNOSOFT S.A.C.</div>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-mark">TS</div>
+        <div>
+          <h1>TECNOSOFT S.A.C. | Dashboard Ejecutivo</h1>
+          <p>Ventas, costos, utilidad, clientes, filtros dinámicos y propuesta de IA</p>
+        </div>
+      </div>
+      <nav class="nav" id="nav">
+        <button class="active" data-section="inicio">Inicio</button>
+        <button data-section="actividad1">Actividad 1</button>
+        <button data-section="actividad2">Actividad 2</button>
+        <button data-section="actividad3">Actividad 3</button>
+        <button data-section="actividad4">Actividad 4</button>
+        <button data-section="actividad5">Actividad 5</button>
+        <button data-section="ia">IA</button>
+        <button data-section="datos">Datos</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="panel filters">
+      <div class="panel-head">
+        <div>
+          <p class="eyebrow">Control general</p>
+          <h3>Filtros interactivos del dashboard</h3>
+          <p class="desc">Puedes elegir uno o varios meses, regiones, productos o categorías. Cada selección modifica los KPIs, gráficos y tablas.</p>
+        </div>
+        <div class="actions">
+          <button class="btn secondary" onclick="resetFilters()">↺ Limpiar filtros</button>
+          <button class="btn green" onclick="window.print()">🖨 Imprimir / guardar PDF</button>
+        </div>
+      </div>
+      <div class="filter-grid" id="filters"></div>
+      <div class="status-line" id="filterStatus"></div>
+    </section>
+
+    <section class="kpis" id="kpis"></section>
+
+    <section class="section active" id="inicio">
+      <div class="panel">
+        <div class="panel-head">
+          <div>
+            <p class="eyebrow">Resumen ejecutivo</p>
+            <h3>Lectura general del negocio</h3>
+            <p class="desc">Vista rápida para gerencia: región líder, producto más rentable, mejor mes y recomendación principal.</p>
+          </div>
+        </div>
+        <div class="four-col" id="executiveCards"></div>
+      </div>
+      <div class="two-col">
+        <div class="chart-card">
+          <h4>Ventas por región</h4>
+          <p>Permite identificar dónde se concentra el volumen comercial.</p>
+          <div class="chart-area" id="quickRegion"></div>
+        </div>
+        <div class="chart-card">
+          <h4>Evolución temporal de ventas</h4>
+          <p>Muestra el comportamiento mensual del semestre.</p>
+          <div class="chart-area" id="quickTrend"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="actividad1">
+      <div class="panel">
+        <div class="panel-head">
+          <div>
+            <p class="eyebrow">Actividad 1</p>
+            <h3>Preparación de datos y métricas calculadas</h3>
+            <p class="desc">Esta actividad convierte la base en información útil. Se calculan utilidad y margen de ganancia para cada registro visible.</p>
+          </div>
+        </div>
+        <div class="formula-box">
+          <div class="formula"><b>Utilidad</b><code>Utilidad = Ventas - Costos</code></div>
+          <div class="formula"><b>Margen de ganancia</b><code>Margen = (Utilidad / Ventas) × 100</code></div>
+        </div>
+        <div class="two-col">
+          <div class="chart-card">
+            <h4>Resumen mensual calculado</h4>
+            <p>Ventas, costos, utilidad y margen por mes.</p>
+            <div class="table-wrap"><table id="monthlyTable"></table></div>
+          </div>
+          <div class="chart-card">
+            <h4>Utilidad por mes</h4>
+            <p>Sirve para observar qué meses aportan más ganancia.</p>
+            <div class="chart-area" id="profitMonthChart"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="actividad2">
+      <div class="panel">
+        <div class="panel-head">
+          <div>
+            <p class="eyebrow">Actividad 2</p>
+            <h3>Construcción de visualizaciones dinámicas</h3>
+            <p class="desc">Cada gráfico cumple un objetivo específico y reacciona a los filtros seleccionados.</p>
+          </div>
+        </div>
+        <div class="two-col">
+          <div class="chart-card"><h4>Gráfico 1: Ventas por región</h4><p>Objetivo: identificar la región con mayor volumen de ventas.</p><div class="chart-area" id="regionChart"></div></div>
+          <div class="chart-card"><h4>Gráfico 2: Evolución temporal</h4><p>Objetivo: analizar tendencias mensuales.</p><div class="chart-area" id="trendChart"></div></div>
+          <div class="chart-card"><h4>Gráfico 3: Participación por categoría</h4><p>Objetivo: determinar la distribución comercial.</p><div class="chart-area" id="categoryChart"></div></div>
+          <div class="chart-card"><h4>Gráfico 4: Ranking de productos</h4><p>Objetivo: comparar rentabilidad por producto.</p><div class="chart-area" id="productChart"></div></div>
+        </div>
+        <div class="panel" style="box-shadow:none;margin-top:16px">
+          <div class="panel-head">
+            <div>
+              <h3>Vista integrada tipo Excel</h3>
+              <p class="desc">Aquí se replica la lógica visual de tu hoja: ventas por región, participación por categoría, evolución temporal, KPIs y segmentadores visibles en un mismo bloque.</p>
+            </div>
+          </div>
+          <div class="excel-grid">
+            <div class="excel-card short"><h5>Ventas por región</h5><div class="chart-area" id="excelRegion"></div></div>
+            <div class="excel-card short"><h5>Participación de ventas por categoría</h5><div class="chart-area" id="excelCategory"></div></div>
+            <div class="slicer-stack">
+              <div class="slicer-mini"><b>Mes</b><div class="items" id="miniMes"></div></div>
+              <div class="slicer-mini"><b>Región</b><div class="items" id="miniRegion"></div></div>
+              <div class="slicer-mini"><b>Producto</b><div class="items" id="miniProducto"></div></div>
+              <div class="slicer-mini"><b>Categoría</b><div class="items" id="miniCategoria"></div></div>
+            </div>
+            <div class="excel-card excel-wide"><h5>Evolución temporal de ventas</h5><div class="chart-area" id="excelTrend"></div></div>
+            <div class="excel-card">
+              <h5>Indicadores clave</h5>
+              <div class="kpi-strip" id="excelKpis"></div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <section class="section" id="actividad3">
+      <div class="panel">
+        <div class="panel-head">
+          <div>
+            <p class="eyebrow">Actividad 3</p>
+            <h3>Segmentadores y escenarios de análisis</h3>
+            <p class="desc">Los botones inferiores activan escenarios propuestos por la práctica y modifican los filtros del dashboard.</p>
+          </div>
+        </div>
+        <div class="three-col">
+          <div class="insight blue"><h4>Escenario 1: Tecnología</h4><p>Filtra solo la categoría Tecnología para revisar cómo cambian las ventas y la participación comercial.</p><br><button class="btn secondary" onclick="scenarioTechnology()">Activar escenario</button></div>
+          <div class="insight green"><h4>Escenario 2: Mayor utilidad</h4><p>Identifica la región que más utilidad genera, no solo la que más vende.</p><br><button class="btn green" onclick="scenarioBestRegion()">Activar escenario</button></div>
+          <div class="insight amber"><h4>Escenario 3: Mejor mes</h4><p>Filtra el mes de mejor desempeño comercial del semestre.</p><br><button class="btn secondary" onclick="scenarioBestMonth()">Activar escenario</button></div>
+        </div>
+        <div class="panel" style="box-shadow:none;margin-top:16px">
+          <div class="panel-head"><div><h3>Resultado del escenario activo</h3><p class="desc" id="scenarioText">Selecciona un escenario o usa los filtros manualmente.</p></div></div>
+          <div class="two-col">
+            <div class="chart-card"><h4>Ventas visibles por región</h4><div class="chart-area" id="scenarioRegion"></div></div>
+            <div class="chart-card"><h4>Datos visibles</h4><div class="table-wrap"><table id="scenarioTable"></table></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="actividad4">
+      <div class="panel">
+        <div class="panel-head">
+          <div>
+            <p class="eyebrow">Actividad 4</p>
+            <h3>Analítica y toma de decisiones</h3>
+            <p class="desc">Respuestas ejecutivas basadas en los datos del semestre y en los filtros aplicados.</p>
+          </div>
+        </div>
+        <div class="two-col">
+          <div class="insight"><h4>1. ¿Cuál es la región con mayores ingresos?</h4><p id="q1"></p></div>
+          <div class="insight"><h4>2. ¿Existe crecimiento en las ventas?</h4><p id="q2"></p></div>
+          <div class="insight"><h4>3. ¿Qué producto genera mayor rentabilidad?</h4><p id="q3"></p></div>
+          <div class="insight"><h4>4. ¿Qué decisión empresarial se propone?</h4><p id="q4"></p></div>
+        </div>
+      </div>
+    </section>
+
+
+    <section class="section" id="actividad5">
+      <div class="panel">
+        <div class="panel-head">
+          <div>
+            <p class="eyebrow">Actividad 5</p>
+            <h3>Integración de IA generativa mediante API</h3>
+            <p class="desc">Esta actividad convierte los datos filtrados del dashboard en interpretación gerencial, reporte automático y decisiones recomendadas. El panel funciona en modo demostración y queda preparado para conectarse a una API segura.</p>
+          </div>
+          <div class="actions">
+            <button class="btn green" onclick="generateAiReport()">✨ Generar reporte IA</button>
+            <button class="btn secondary" onclick="copyAiPrompt()">📋 Copiar prompt</button>
+          </div>
+        </div>
+
+        <div class="ai-grid">
+          <div class="ai-console">
+            <h4>Prompt empresarial generado desde el dashboard</h4>
+            <p>El contenido se actualiza con los filtros activos. Este texto es lo que se enviaría a un modelo de IA para interpretar resultados.</p>
+            <textarea id="aiPrompt" readonly></textarea>
+            <p class="hint">Modo seguro recomendado: el HTML envía este prompt a un backend propio; el backend llama a la API y devuelve el reporte. No se coloca una clave privada dentro del navegador.</p>
+          </div>
+
+          <div class="ai-result">
+            <h4>Resultado de IA: interpretación, reporte y decisión</h4>
+            <p class="desc">Pulsa “Generar reporte IA” para obtener un análisis automático con los datos visibles.</p>
+            <div id="aiOutput" class="ai-output"></div>
+          </div>
+        </div>
+
+        <div class="panel" style="box-shadow:none;margin-top:16px">
+          <div class="panel-head">
+            <div>
+              <h3>Conexión preparada para una API real</h3>
+              <p class="desc">Para producción, se recomienda que el dashboard llame a un endpoint propio, por ejemplo <b>/api/reporte-ia</b>. Ese endpoint guarda la clave de API de forma privada y devuelve el análisis.</p>
+            </div>
+          </div>
+          <div class="ai-grid">
+            <div class="ai-console">
+              <h4>Endpoint seguro opcional</h4>
+              <p>Úsalo solo si existe un backend configurado. Si está vacío, el dashboard seguirá usando el modo demostración.</p>
+              <input id="apiEndpoint" placeholder="/api/reporte-ia" />
+              <button class="btn green" onclick="callSecureAiEndpoint()">Enviar a API segura</button>
+              <p class="hint" id="apiStatus">Estado: modo demostración local activo.</p>
+            </div>
+            <div class="ai-result">
+              <h4>Contrato sugerido del backend</h4>
+              <div class="code-note">
+POST /api/reporte-ia<br>
+Body: { prompt, filtros, datos, metricas }<br>
+Respuesta esperada: { interpretacion, reporte, decisiones, alertas }
+              </div>
+              <p class="desc" style="margin-top:12px">Así el usuario final solo usa el dashboard; la parte técnica queda oculta en el servidor.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="ia">
+      <div class="panel">
+        <div class="panel-head">
+          <div>
+            <p class="eyebrow">Aplicación de IA generativa y automatización</p>
+            <h3>Flujo automatizado propuesto</h3>
+            <p class="desc">Integra el dashboard con IA para generar reportes, alertas y recomendaciones automáticas.</p>
+          </div>
+        </div>
+        <div class="flow">
+          <div class="flow-step"><span>1</span><b>ERP</b><small>Registra ventas, costos, clientes e inventario.</small></div>
+          <div class="flow-step"><span>2</span><b>Base de datos</b><small>Centraliza y valida la información.</small></div>
+          <div class="flow-step"><span>3</span><b>Dashboard</b><small>Actualiza KPIs y visualizaciones.</small></div>
+          <div class="flow-step"><span>4</span><b>IA generativa</b><small>Interpreta resultados y desviaciones.</small></div>
+          <div class="flow-step"><span>5</span><b>Reporte automático</b><small>Resume hallazgos para gerencia.</small></div>
+          <div class="flow-step"><span>6</span><b>Decisión</b><small>Define acciones comerciales.</small></div>
+        </div>
+        <div class="three-col" style="margin-top:18px">
+          <div class="insight blue"><h4>Resúmenes ejecutivos</h4><p>La IA puede redactar reportes semanales con ventas, utilidad, margen y causas probables.</p></div>
+          <div class="insight green"><h4>Alertas inteligentes</h4><p>Puede avisar cuando una región cae, un producto reduce margen o un mes se desvía del promedio.</p></div>
+          <div class="insight amber"><h4>Predicción de tendencias</h4><p>Puede proyectar demanda de productos y recomendar stock por región.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="datos">
+      <div class="panel">
+        <div class="panel-head">
+          <div>
+            <p class="eyebrow">Base procesada</p>
+            <h3>Tabla dinámica de registros visibles</h3>
+            <p class="desc">La tabla responde a los filtros y muestra los cálculos usados por el dashboard.</p>
+          </div>
+        </div>
+        <div class="search-row">
+          <div><span class="tag dark" id="rowCount">0 registros</span></div>
+          <input id="search" placeholder="Buscar mes, región, producto o categoría..." oninput="renderAll()" />
+        </div>
+        <div class="table-wrap"><table id="dataTable"></table></div>
+      </div>
+    </section>
+
+    <div class="footer watermark-footer">TECNOSOFT S.A.C.</div>
+  </main>
+
+<script>
+const rawData = [
+  {id:1, mes:'Enero', region:'Norte', producto:'Laptop', categoria:'Tecnología', ventas:12000, costos:9000, clientes:20},
+  {id:2, mes:'Enero', region:'Sur', producto:'Impresora', categoria:'Tecnología', ventas:8500, costos:6000, clientes:15},
+  {id:3, mes:'Febrero', region:'Norte', producto:'Tablet', categoria:'Tecnología', ventas:10000, costos:7500, clientes:18},
+  {id:4, mes:'Marzo', region:'Centro', producto:'Laptop', categoria:'Tecnología', ventas:15000, costos:11000, clientes:25},
+  {id:5, mes:'Abril', region:'Sur', producto:'Router', categoria:'Redes', ventas:9500, costos:7000, clientes:19},
+  {id:6, mes:'Mayo', region:'Norte', producto:'Switch', categoria:'Redes', ventas:13000, costos:9500, clientes:23},
+  {id:7, mes:'Junio', region:'Centro', producto:'Laptop', categoria:'Tecnología', ventas:18000, costos:12500, clientes:28},
+].map(d => ({...d, utilidad:d.ventas-d.costos, margen:(d.ventas-d.costos)/d.ventas}));
+const mesesOrden = ['Enero','Febrero','Marzo','Abril','Mayo','Junio'];
+let filters = {mes:[], region:[], producto:[], categoria:[]};
+let scenarioMessage = 'Selecciona un escenario o usa los filtros manualmente.';
+const money = n => 'S/. ' + Number(n||0).toLocaleString('es-PE',{maximumFractionDigits:0});
+const pct = n => ((n||0)*100).toFixed(1)+'%';
+const uniq = key => [...new Set(rawData.map(d => d[key]))];
+function bySum(data,key){
+  const m = new Map();
+  data.forEach(d=>{
+    const k=d[key];
+    if(!m.has(k)) m.set(k,{name:k,ventas:0,costos:0,utilidad:0,clientes:0,count:0});
+    const a=m.get(k); a.ventas+=d.ventas; a.costos+=d.costos; a.utilidad+=d.utilidad; a.clientes+=d.clientes; a.count++;
+  });
+  return [...m.values()].map(x=>({...x,margen:x.ventas?x.utilidad/x.ventas:0}));
+}
+function filteredData(){
+  const q = (document.getElementById('search')?.value || '').trim().toLowerCase();
+  return rawData.filter(d =>
+    (!filters.mes.length || filters.mes.includes(d.mes)) &&
+    (!filters.region.length || filters.region.includes(d.region)) &&
+    (!filters.producto.length || filters.producto.includes(d.producto)) &&
+    (!filters.categoria.length || filters.categoria.includes(d.categoria)) &&
+    (!q || [d.mes,d.region,d.producto,d.categoria].join(' ').toLowerCase().includes(q))
+  );
+}
+function totals(data){
+  const ventas=data.reduce((s,d)=>s+d.ventas,0), costos=data.reduce((s,d)=>s+d.costos,0), utilidad=data.reduce((s,d)=>s+d.utilidad,0), clientes=data.reduce((s,d)=>s+d.clientes,0);
+  return {ventas,costos,utilidad,clientes,margen:ventas?utilidad/ventas:0,ticket:clientes?ventas/clientes:0};
+}
+function buildFilters(){
+  const container=document.getElementById('filters');
+  const config=[['mes','Mes',mesesOrden],['region','Región',uniq('region')],['producto','Producto',uniq('producto')],['categoria','Categoría',uniq('categoria')]];
+  container.innerHTML=config.map(([key,title,vals])=>`
+    <div class="filter-box">
+      <label>${title}</label>
+      <div class="chips">
+        <button class="chip all ${filters[key].length?'':'active'}" onclick="clearFilter('${key}')">Todos</button>
+        ${vals.map(v=>`<button class="chip ${filters[key].includes(v)?'active':''}" onclick="toggleFilter('${key}','${v}')">${v}</button>`).join('')}
+      </div>
+    </div>`).join('');
+}
+function toggleFilter(key,value){
+  scenarioMessage='Filtros aplicados manualmente por el usuario.';
+  filters[key]=filters[key].includes(value)?filters[key].filter(x=>x!==value):[...filters[key],value];
+  renderAll();
+}
+function clearFilter(key){scenarioMessage='Filtros aplicados manualmente por el usuario.';filters[key]=[];renderAll();}
+function resetFilters(){filters={mes:[],region:[],producto:[],categoria:[]};scenarioMessage='Vista general sin filtros activos.';document.getElementById('search')&&(document.getElementById('search').value='');renderAll();}
+function scenarioTechnology(){filters={mes:[],region:[],producto:[],categoria:['Tecnología']};scenarioMessage='Escenario 1 activo: se filtra Tecnología para medir su peso comercial. La categoría concentra la mayor parte de ventas del semestre.';showSection('actividad3');renderAll();}
+function scenarioBestRegion(){const r=bySum(rawData,'region').sort((a,b)=>b.utilidad-a.utilidad)[0].name;filters={mes:[],region:[r],producto:[],categoria:[]};scenarioMessage=`Escenario 2 activo: la región con mayor utilidad es ${r}. Se muestra su comportamiento filtrado.`;showSection('actividad3');renderAll();}
+function scenarioBestMonth(){const m=bySum(rawData,'mes').sort((a,b)=>b.ventas-a.ventas)[0].name;filters={mes:[m],region:[],producto:[],categoria:[]};scenarioMessage=`Escenario 3 activo: ${m} es el mes con mejor desempeño por ventas.`;showSection('actividad3');renderAll();}
+function renderKpis(data){
+  const t=totals(data);
+  document.getElementById('kpis').innerHTML = [
+    ['Total ventas',money(t.ventas),'Suma de ventas visibles'],
+    ['Total costos',money(t.costos),'Costos asociados al filtro'],
+    ['Total utilidad',money(t.utilidad),'Ventas menos costos'],
+    ['Clientes',t.clientes,'Clientes atendidos'],
+    ['Margen global',pct(t.margen),'Utilidad / ventas']
+  ].map(k=>`<div class="kpi"><div class="label">${k[0]}</div><div class="value">${k[1]}</div><div class="note">${k[2]}</div></div>`).join('');
+}
+function renderStatus(data){
+  const parts=[];
+  Object.entries(filters).forEach(([k,v])=>{ if(v.length) parts.push(`${k}: ${v.join(', ')}`); });
+  document.getElementById('filterStatus').innerHTML = `<b>Estado:</b> ${parts.length?parts.join(' · '):'Vista general sin filtros'} · <b>${data.length}</b> de ${rawData.length} registros visibles.`;
+}
+function tableHTML(headers, rows){
+  if(!rows.length) return '<div class="empty">No hay datos para los filtros seleccionados.</div>';
+  return `<thead><tr>${headers.map(h=>`<th class="${h.right?'right':''}">${h.label}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${headers.map(h=>`<td class="${h.right?'right':''}">${r[h.key]}</td>`).join('')}</tr>`).join('')}</tbody>`;
+}
+function renderDataTables(data){
+  const headers=[{key:'id',label:'ID'},{key:'mes',label:'Mes'},{key:'region',label:'Región'},{key:'producto',label:'Producto'},{key:'categoria',label:'Categoría'},{key:'ventas',label:'Ventas',right:true},{key:'costos',label:'Costos',right:true},{key:'clientes',label:'Clientes',right:true},{key:'utilidad',label:'Utilidad',right:true},{key:'margen',label:'Margen',right:true}];
+  const rows=data.map(d=>({...d,categoria:`<span class="tag ${d.categoria==='Redes'?'green':''}">${d.categoria}</span>`,ventas:money(d.ventas),costos:money(d.costos),utilidad:`<b style="color:#047857">${money(d.utilidad)}</b>`,margen:`<b style="color:#1d4ed8">${pct(d.margen)}</b>`}));
+  document.getElementById('dataTable').innerHTML=tableHTML(headers,rows);
+  document.getElementById('scenarioTable').innerHTML=tableHTML(headers,rows);
+  document.getElementById('rowCount').innerText=`${data.length} registros`;
+
+  const monthRows = mesesOrden.map(m=>{
+    const s=data.filter(d=>d.mes===m); const t=totals(s);
+    return {mes:m, ventas:money(t.ventas), costos:money(t.costos), utilidad:`<b style="color:#047857">${money(t.utilidad)}</b>`, margen:`<b style="color:#1d4ed8">${pct(t.margen)}</b>`};
+  }).filter(r=>r.ventas!=='S/. 0');
+  document.getElementById('monthlyTable').innerHTML=tableHTML([{key:'mes',label:'Mes'},{key:'ventas',label:'Ventas',right:true},{key:'costos',label:'Costos',right:true},{key:'utilidad',label:'Utilidad',right:true},{key:'margen',label:'Margen',right:true}],monthRows);
+}
+function renderBarList(el,data,labelKey='name',valueKey='ventas',green=false){
+  const max=Math.max(1,...data.map(d=>d[valueKey]));
+  document.getElementById(el).innerHTML = `<div class="bar-list">${data.map(d=>`<div class="bar-row"><b>${d[labelKey]}</b><div class="bar-track"><div class="bar-fill ${green?'green':''}" style="width:${(d[valueKey]/max*100).toFixed(0)}%"></div></div><b style="text-align:right">${money(d[valueKey])}</b></div>`).join('')}</div>`;
+}
+function renderLine(el, points){
+  const w=640,h=265,p=32;
+  const values=points.map(x=>x.ventas); const max=Math.max(1,...values)*1.12;
+  const step=(w-p*2)/Math.max(1,points.length-1);
+  const coords=points.map((d,i)=>[p+i*step,h-p-(d.ventas/max)*(h-p*2)]);
+  const path=coords.map((c,i)=>(i?'L':'M')+c[0]+','+c[1]).join(' ');
+  const area=coords.length?`${path} L ${coords[coords.length-1][0]},${h-p} L ${p},${h-p} Z`:'';
+  document.getElementById(el).innerHTML=`<svg viewBox="0 0 ${w} ${h}" aria-label="Línea de ventas">
+    <defs><linearGradient id="gline" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#2563eb" stop-opacity=".22"/><stop offset="1" stop-color="#2563eb" stop-opacity="0"/></linearGradient></defs>
+    <line x1="${p}" y1="${h-p}" x2="${w-p}" y2="${h-p}" stroke="#cbd5e1"/><line x1="${p}" y1="${p}" x2="${p}" y2="${h-p}" stroke="#cbd5e1"/>
+    ${[0,.25,.5,.75,1].map(r=>`<line x1="${p}" y1="${h-p-r*(h-p*2)}" x2="${w-p}" y2="${h-p-r*(h-p*2)}" stroke="#eef2f7"/>`).join('')}
+    <path d="${area}" fill="url(#gline)"/><path d="${path}" fill="none" stroke="#2563eb" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    ${coords.map((c,i)=>`<circle cx="${c[0]}" cy="${c[1]}" r="6" fill="#fff" stroke="#2563eb" stroke-width="3"><title>${points[i].mes}: ${money(points[i].ventas)}</title></circle>`).join('')}
+    ${coords.map((c,i)=>`<text x="${c[0]}" y="${h-9}" text-anchor="middle" font-size="12" font-weight="800" fill="#475569">${points[i].mes.substring(0,3)}</text>`).join('')}
+  </svg>`;
+}
+function renderDonut(el,data){
+  const total=data.reduce((s,d)=>s+d.ventas,0); let offset=25;
+  const colors=['#2563eb','#059669','#d97706','#7c3aed'];
+  const circles=data.map((d,i)=>{ const val=total?d.ventas/total*100:0; const c=`<circle r="75" cx="105" cy="105" fill="transparent" stroke="${colors[i%colors.length]}" stroke-width="32" stroke-dasharray="${val} ${100-val}" stroke-dashoffset="-${offset}" transform="rotate(-90 105 105)"><title>${d.name}: ${money(d.ventas)}</title></circle>`; offset+=val; return c; }).join('');
+  const legend=data.map((d,i)=>`<div class="legend-item"><span class="swatch" style="background:${colors[i%colors.length]}"></span><b>${d.name}</b> <span>${money(d.ventas)} · ${total?pct(d.ventas/total):'0%'}</span></div>`).join('');
+  document.getElementById(el).innerHTML=`<div class="donut-box"><svg viewBox="0 0 210 210" style="max-width:230px"><circle r="75" cx="105" cy="105" fill="transparent" stroke="#e2e8f0" stroke-width="32"/>${circles}<text x="105" y="101" text-anchor="middle" font-size="19" font-weight="950" fill="#0f172a">${money(total)}</text><text x="105" y="124" text-anchor="middle" font-size="12" fill="#64748b">Ventas</text></svg><div class="legend">${legend}</div></div>`;
+}
+
+function renderPills(el, values, activeValues){
+  const target=document.getElementById(el);
+  if(!target) return;
+  target.innerHTML = values.map(v=>`<span class="pill" style="${activeValues.length===0 || activeValues.includes(v)?'':'opacity:.45'}">${v}</span>`).join('');
+}
+function renderExcelMiniKpis(data){
+  const t=totals(data);
+  const box=document.getElementById('excelKpis');
+  if(!box) return;
+  box.innerHTML = `
+    <div class="mini-kpi"><div class="t">Total ventas</div><div class="v">${money(t.ventas)}</div></div>
+    <div class="mini-kpi"><div class="t">Total utilidad</div><div class="v">${money(t.utilidad)}</div></div>
+    <div class="mini-kpi"><div class="t">Clientes</div><div class="v">${t.clientes}</div></div>
+    <div class="mini-kpi"><div class="t">Margen</div><div class="v">${pct(t.margen)}</div></div>`;
+}
+function renderMiniSlicers(){
+  renderPills('miniMes', mesesOrden, filters.mes);
+  renderPills('miniRegion', uniq('region'), filters.region);
+  renderPills('miniProducto', uniq('producto'), filters.producto);
+  renderPills('miniCategoria', uniq('categoria'), filters.categoria);
+}
+function renderCharts(data){
+  const region=bySum(data,'region').sort((a,b)=>b.ventas-a.ventas);
+  const product=bySum(data,'producto').sort((a,b)=>b.utilidad-a.utilidad);
+  const cat=bySum(data,'categoria').sort((a,b)=>b.ventas-a.ventas);
+  const month=mesesOrden.map(m=>{const s=data.filter(d=>d.mes===m);return {mes:m,...totals(s)}}).filter(x=>x.ventas>0 || filters.mes.length===0);
+  ['regionChart','quickRegion','scenarioRegion','excelRegion'].forEach(id=>renderBarList(id,region,'name','ventas'));
+  renderBarList('productChart',product,'name','utilidad',true);
+  renderBarList('profitMonthChart',month.map(x=>({name:x.mes,utilidad:x.utilidad})),'name','utilidad',true);
+  ['trendChart','quickTrend','excelTrend'].forEach(id=>renderLine(id,month));
+  ['categoryChart','excelCategory'].forEach(id=>renderDonut(id,cat));
+  renderExcelMiniKpis(data);
+  renderMiniSlicers();
+}
+
+function renderExecutive(data){
+  const allRegion=bySum(rawData,'region'); const allMonth=bySum(rawData,'mes'); const allProduct=bySum(rawData,'producto');
+  const bestRev=allRegion.sort((a,b)=>b.ventas-a.ventas)[0];
+  const bestUtil=bySum(rawData,'region').sort((a,b)=>b.utilidad-a.utilidad)[0];
+  const bestM=allMonth.sort((a,b)=>b.ventas-a.ventas)[0];
+  const bestP=allProduct.sort((a,b)=>b.utilidad-a.utilidad)[0];
+  document.getElementById('executiveCards').innerHTML=`
+    <div class="insight blue"><h4>Región con mayores ingresos</h4><p><b>${bestRev.name}</b> lidera en ventas con <b>${money(bestRev.ventas)}</b>.</p></div>
+    <div class="insight green"><h4>Región más rentable</h4><p><b>${bestUtil.name}</b> lidera en utilidad con <b>${money(bestUtil.utilidad)}</b>.</p></div>
+    <div class="insight amber"><h4>Mejor mes</h4><p><b>${bestM.name}</b> registra el mayor desempeño con <b>${money(bestM.ventas)}</b>.</p></div>
+    <div class="insight"><h4>Producto clave</h4><p><b>${bestP.name}</b> genera la mayor utilidad: <b>${money(bestP.utilidad)}</b>.</p></div>`;
+  const currentRegion=bySum(data,'region').sort((a,b)=>b.ventas-a.ventas)[0];
+  const currentProduct=bySum(data,'producto').sort((a,b)=>b.utilidad-a.utilidad)[0];
+  document.getElementById('q1').innerHTML=currentRegion?`Con los filtros actuales, la región con mayores ingresos es <b>${currentRegion.name}</b>, con <b>${money(currentRegion.ventas)}</b>. En la vista general, lidera Norte con ${money(bestRev.ventas)}.`:'No hay datos visibles.';
+  document.getElementById('q2').innerHTML=`No existe un crecimiento lineal constante: febrero y abril caen, mayo se recupera y junio cierra fuerte con ${money(bestM.ventas)}. La tendencia final es positiva por la recuperación del último tramo.`;
+  document.getElementById('q3').innerHTML=currentProduct?`El producto más rentable en la vista actual es <b>${currentProduct.name}</b>, con utilidad de <b>${money(currentProduct.utilidad)}</b>. En el semestre completo destaca Laptop.`:'No hay datos visibles.';
+  document.getElementById('q4').innerHTML=`Reforzar stock y campañas de <b>Laptop</b> en Centro y Norte, mantener seguimiento del margen y revisar costos en la categoría Redes para elevar su contribución.`;
+}
+
+function buildAiPrompt(data){
+  const t=totals(data);
+  const regiones=bySum(data,'region').sort((a,b)=>b.ventas-a.ventas);
+  const productos=bySum(data,'producto').sort((a,b)=>b.utilidad-a.utilidad);
+  const categorias=bySum(data,'categoria').sort((a,b)=>b.ventas-a.ventas);
+  const meses=mesesOrden.map(m=>{const s=data.filter(d=>d.mes===m); return {mes:m,...totals(s)}}).filter(x=>x.ventas>0);
+  const filtrosActivos = Object.entries(filters).filter(([k,v])=>v.length).map(([k,v])=>`${k}: ${v.join(', ')}`).join(' | ') || 'Sin filtros activos';
+
+  return `Actúa como analista empresarial para TECNOSOFT S.A.C.
+Objetivo: interpretar ventas del primer semestre, generar reporte ejecutivo y proponer decisiones.
+Filtros activos: ${filtrosActivos}
+Registros visibles: ${data.length} de ${rawData.length}
+Métricas visibles:
+- Ventas: ${money(t.ventas)}
+- Costos: ${money(t.costos)}
+- Utilidad: ${money(t.utilidad)}
+- Clientes: ${t.clientes}
+- Margen global: ${pct(t.margen)}
+Ventas por región: ${regiones.map(x=>`${x.name}: ${money(x.ventas)} / utilidad ${money(x.utilidad)}`).join('; ')}
+Productos por utilidad: ${productos.map(x=>`${x.name}: ${money(x.utilidad)} / margen ${pct(x.margen)}`).join('; ')}
+Categorías por ventas: ${categorias.map(x=>`${x.name}: ${money(x.ventas)} (${pct(t.ventas?x.ventas/t.ventas:0)})`).join('; ')}
+Meses visibles: ${meses.map(x=>`${x.mes}: ventas ${money(x.ventas)}, utilidad ${money(x.utilidad)}`).join('; ')}
+
+Entrega:
+1. Interpretación ejecutiva breve.
+2. Reporte automático para gerencia.
+3. Decisiones recomendadas.
+4. Alertas o riesgos detectados.
+5. Próxima acción concreta.`;
+}
+function renderAiPrompt(data){
+  const box=document.getElementById('aiPrompt');
+  if(box) box.value=buildAiPrompt(data);
+}
+function localAiAnalysis(data){
+  const t=totals(data);
+  const region=bySum(data,'region').sort((a,b)=>b.ventas-a.ventas)[0];
+  const regionUtil=bySum(data,'region').sort((a,b)=>b.utilidad-a.utilidad)[0];
+  const product=bySum(data,'producto').sort((a,b)=>b.utilidad-a.utilidad)[0];
+  const cat=bySum(data,'categoria').sort((a,b)=>b.ventas-a.ventas)[0];
+  const month=bySum(data,'mes').sort((a,b)=>b.ventas-a.ventas)[0];
+  const lowMarginProducts=bySum(data,'producto').filter(x=>x.margen < .27).map(x=>x.name);
+  if(!data.length){
+    return {
+      interpretacion:'No hay registros visibles con los filtros actuales.',
+      reporte:'Limpia filtros o selecciona otro escenario para generar un reporte con datos suficientes.',
+      decisiones:'No se recomienda tomar decisiones con una muestra vacía.',
+      alertas:'Filtro sin resultados.',
+      accion:'Restablecer filtros y volver a generar el análisis.'
+    };
+  }
+  return {
+    interpretacion:`La vista actual muestra ${money(t.ventas)} en ventas, ${money(t.utilidad)} de utilidad y un margen global de ${pct(t.margen)}. ${region ? `La mayor concentración de ventas corresponde a ${region.name}.` : ''}`,
+    reporte:`Reporte ejecutivo: se analizaron ${data.length} registros visibles. La región líder por ventas es ${region?.name || 'N/D'} con ${money(region?.ventas || 0)}. La región más rentable es ${regionUtil?.name || 'N/D'} con ${money(regionUtil?.utilidad || 0)}. El producto con mayor utilidad es ${product?.name || 'N/D'} y la categoría dominante es ${cat?.name || 'N/D'}. El mejor mes visible es ${month?.name || 'N/D'}.`,
+    decisiones:`Priorizar inversión comercial en ${region?.name || 'la región líder'} y reforzar el producto ${product?.name || 'más rentable'}. Mantener seguimiento del margen antes de ampliar campañas para evitar vender más con baja rentabilidad.`,
+    alertas: lowMarginProducts.length ? `Productos con margen por debajo de 27%: ${lowMarginProducts.join(', ')}. Revisar costos, descuentos o precio de venta.` : 'No se detectan productos críticos por margen bajo en la vista actual.',
+    accion:`Siguiente acción: preparar una campaña focalizada para ${product?.name || 'el producto líder'} en ${region?.name || 'la región con mayor venta'} y medir impacto en ventas, utilidad y clientes.`
+  };
+}
+function generateAiReport(){
+  const data=filteredData();
+  renderAiPrompt(data);
+  const r=localAiAnalysis(data);
+  const out=document.getElementById('aiOutput');
+  if(out){
+    out.innerHTML=`
+      <div class="ai-block"><b>1. Interpretación ejecutiva</b><p>${r.interpretacion}</p></div>
+      <div class="ai-block"><b>2. Reporte automático</b><p>${r.reporte}</p></div>
+      <div class="ai-block"><b>3. Decisiones recomendadas</b><p>${r.decisiones}</p></div>
+      <div class="ai-block"><b>4. Alertas inteligentes</b><p>${r.alertas}</p></div>
+      <div class="ai-block"><b>5. Próxima acción</b><p>${r.accion}</p></div>`;
+  }
+  const status=document.getElementById('apiStatus');
+  if(status) status.innerText='Estado: reporte generado en modo demostración local.';
+}
+function copyAiPrompt(){
+  const prompt=document.getElementById('aiPrompt')?.value || buildAiPrompt(filteredData());
+  if(navigator.clipboard){
+    navigator.clipboard.writeText(prompt).then(()=>{
+      const status=document.getElementById('apiStatus');
+      if(status) status.innerText='Estado: prompt copiado al portapapeles.';
+    });
+  } else {
+    alert(prompt);
+  }
+}
+async function callSecureAiEndpoint(){
+  const endpoint=(document.getElementById('apiEndpoint')?.value || '').trim();
+  const status=document.getElementById('apiStatus');
+  if(!endpoint){
+    if(status) status.innerText='Estado: no hay endpoint configurado. Se usará modo demostración.';
+    generateAiReport();
+    return;
+  }
+  const data=filteredData();
+  const payload={prompt:buildAiPrompt(data), filtros:filters, datos:data, metricas:totals(data)};
+  try{
+    if(status) status.innerText='Estado: enviando datos al backend seguro...';
+    const res=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
+    if(!res.ok) throw new Error('HTTP '+res.status);
+    const json=await res.json();
+    const out=document.getElementById('aiOutput');
+    out.innerHTML=`
+      <div class="ai-block"><b>Interpretación API</b><p>${json.interpretacion || 'Sin interpretación recibida.'}</p></div>
+      <div class="ai-block"><b>Reporte API</b><p>${json.reporte || 'Sin reporte recibido.'}</p></div>
+      <div class="ai-block"><b>Decisiones API</b><p>${json.decisiones || 'Sin decisiones recibidas.'}</p></div>
+      <div class="ai-block"><b>Alertas API</b><p>${json.alertas || 'Sin alertas recibidas.'}</p></div>`;
+    if(status) status.innerText='Estado: respuesta recibida desde la API segura.';
+  }catch(err){
+    if(status) status.innerText='Estado: no se pudo conectar con el endpoint. Se muestra reporte local.';
+    generateAiReport();
+  }
+}
+function renderAll(){
+  buildFilters();
+  const data=filteredData();
+  renderStatus(data);renderKpis(data);renderDataTables(data);renderCharts(data);renderExecutive(data);renderAiPrompt(data);
+  document.getElementById('scenarioText').innerHTML=scenarioMessage;
+}
+function showSection(id){
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('active',b.dataset.section===id));
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+document.getElementById('nav').addEventListener('click',e=>{if(e.target.matches('button[data-section]'))showSection(e.target.dataset.section)});
+renderAll();
+generateAiReport();
+</script>
+</body>
+</html>
